@@ -191,6 +191,99 @@ and subject to business confirmation.
 
 ---
 
+## Module 4: Promo Code and Discount
+
+### Manual Testing Summary
+
+| Metric | Count |
+|---|---:|
+| Total Test Cases | 16 |
+| Passed | 15 |
+| Failed | 1 |
+| Blocked | 0 |
+| Potential Defects | 1 |
+| Manual Pass Rate | 93.75% |
+
+### Test Category Summary
+
+| Test Type | Total | Passed | Failed |
+|---|---:|---:|---:|
+| Positive | 6 | 6 | 0 |
+| Negative | 4 | 4 | 0 |
+| Boundary | 3 | 3 | 0 |
+| Exploratory | 3 | 2 | 1 |
+| Total | 16 | 15 | 1 |
+
+### Automated Test Cases
+
+| Test Case ID | Test Scenario | Result |
+|---|---|---|
+| TC_PC_003 | Verify valid promo code | Pass |
+| TC_PC_004 | Verify invalid promo code | Pass |
+| TC_PC_005 | Verify discount calculation | Pass |
+| TC_PC_006 | Verify duplicate discount prevention | Pass |
+
+### Automation Summary
+
+- Automated Test Cases: 4
+- Passed: 4
+- Failed: 0
+- Automation Pass Rate: 100%
+- Automation Coverage: 25%
+
+### Potential Defects
+
+| Defect ID | Description | Severity | Priority |
+|---|---|---|---|
+| DEF_PC_001 | Duplicate success messages displayed during rapid promo code application | Low | Medium |
+
+Rapid repeated clicks on the Apply button result
+in multiple success messages being appended.
+
+The discount percentage and discounted total remain
+correct. The defect affects the user interface
+without affecting the payable amount.
+
+The proposed severity is Low and priority is Medium.
+The defect remains open for investigation.
+
+### Additional Observations
+
+- The valid promo code `rahulshettyacademy`
+  successfully provides a 10% discount.
+- Invalid, empty, whitespace-only and special-character
+  promo codes are rejected without providing discounts.
+- Long invalid promo code input is handled without
+  unexpected application errors. The maximum accepted
+  input length remains unverified.
+- Discount calculation is accurate for both single
+  and multiple product purchases.
+- Discount calculation for the lowest-priced available
+  product was verified successfully.
+- Promo code validation is case-sensitive in the
+  tested scenarios.
+- Promo codes containing leading or trailing spaces
+  are rejected.
+- Valid promo codes can be applied on an empty
+  checkout, but the payable amount remains zero.
+  This observation is related to DEF_SC_002.
+- Users can recover from invalid promo code entries
+  by replacing them with a valid promo code.
+- Applying an invalid promo code after a valid
+  promo code removes the previous discount and
+  restores the original total.
+- Sequential and rapid repeated promo code
+  applications do not result in duplicate
+  monetary discounts.
+- Rapid repeated applications produce duplicate
+  success messages, as documented in DEF_PC_001.
+
+Promo code eligibility on empty carts, case sensitivity,
+whitespace normalization and discount replacement
+behaviour require business clarification.
+
+---
+
 ## Overall Assessment Summary
 
 ### Manual Testing
@@ -200,11 +293,24 @@ and subject to business confirmation.
 | Module 1 | 34 | 31 | 2 | 1 | 2 |
 | Module 2 | 15 | 12 | 3 | 0 | 3 |
 | Module 3 | 14 | 11 | 3 | 0 | 3 |
-| Total | 63 | 54 | 8 | 1 | 8 |
+| Module 4 | 16 | 15 | 1 | 0 | 1 |
+| Total | 79 | 69 | 9 | 1 | 9 |
 
-- Total Manual Test Cases: 63
-- Overall Manual Pass Rate: 85.71%
-- Total Defect Records: 8
+- Total Manual Test Cases: 79
+- Passed: 69
+- Failed: 9
+- Blocked: 1
+- Overall Manual Pass Rate: 87.34%
+- Overall Manual Failure Rate: 11.39%
+- Overall Blocked Rate: 1.27%
+- Total Defect Records: 9
+
+Manual pass rate is calculated using the total number
+of documented manual test cases, including blocked
+test cases.
+
+Defect records include related cross-module issues
+and do not necessarily represent distinct root causes.
 
 ### Automation Testing
 
@@ -213,13 +319,22 @@ and subject to business confirmation.
 | Module 1 | 6 | 6 | 0 |
 | Module 2 | 4 | 4 | 0 |
 | Module 3 | 4 | 4 | 0 |
-| Total | 14 | 14 | 0 |
+| Module 4 | 4 | 4 | 0 |
+| Total | 18 | 18 | 0 |
 
+- Total Automated Test Cases: 18
+- Automation Passed: 18
+- Automation Failed: 0
 - Overall Automation Pass Rate: 100%
-- Overall Automation Coverage: 22.22%
+- Overall Automation Coverage: 22.78%
 
 Automation coverage represents the percentage of
 manual test cases selected for automation.
+
+The automation suite focuses on selected critical
+business scenarios. A 100% automation pass rate
+does not indicate that the entire application
+is defect-free.
 
 ---
 
@@ -251,6 +366,12 @@ python -m pytest tests/test_product_listing.py -v
 python -m pytest tests/test_shopping_cart.py -v
 ```
 
+### Module 4: Promo Code and Discount
+
+```bash
+python -m pytest tests/test_promo_code.py -v
+```
+
 ### Execute All Implemented Modules
 
 ```bash
@@ -279,6 +400,12 @@ python -m pytest tests/test_product_listing.py -v --html=reports/module_2_listin
 python -m pytest tests/test_shopping_cart.py -v --html=reports/module_3_cart_report.html --self-contained-html
 ```
 
+### Module 4: Promo Code and Discount
+
+```bash
+python -m pytest tests/test_promo_code.py -v --html=reports/module_4_promo_report.html --self-contained-html
+```
+
 ### Combined Automation Report
 
 ```bash
@@ -294,6 +421,7 @@ python -m pytest tests/ -v --html=reports/combined_report.html --self-contained-
 | Module 1 | [Excel](documentation/COPART_MODULE_1.xlsx) | [Python](tests/test_product_search.py) | [Report](reports/module_1_search_report.html) |
 | Module 2 | [Excel](documentation/COPART_MODULE_2.xlsx) | [Python](tests/test_product_listing.py) | [Report](reports/module_2_listing_report.html) |
 | Module 3 | [Excel](documentation/COPART_MODULE_3.xlsx) | [Python](tests/test_shopping_cart.py) | [Report](reports/module_3_cart_report.html) |
+| Module 4 | [Excel](documentation/COPART_MODULE_4.xlsx) | [Python](tests/test_promo_code.py) | [Report](reports/module_4_promo_report.html) |
 
 Defect screenshots and recordings are maintained
 in the evidence directory.
@@ -307,11 +435,11 @@ in the evidence directory.
 | Module 1: Product Search | Completed |
 | Module 2: Product Listing and Quantity Management | Completed |
 | Module 3: Shopping Cart | Completed |
-| Module 4 | Pending |
+| Module 4: Promo Code and Discount | Completed |
 | Module 5 | Pending |
 | Module 6 | Pending |
 
-**Overall Module Completion: 50% (3/6)**
+**Overall Module Completion: 66.67% (4/6)**
 
 Outstanding defects, blocked scenarios and business
 assumptions remain subject to further investigation.
