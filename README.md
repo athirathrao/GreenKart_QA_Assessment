@@ -1,4 +1,3 @@
-
 # GreenKart QA Assessment
 
 ## Project Overview
@@ -120,7 +119,12 @@ High priority.
 
 Further testing in Module 3 confirmed that checkout
 navigation is permitted with these invalid quantities.
-Successful final order placement remains unverified.
+
+Further testing in Module 5 confirmed that successful
+order confirmation is displayed for these invalid
+quantities. Refer to DEF_CO_004.
+
+Backend order creation remains unverified.
 
 ---
 
@@ -183,8 +187,12 @@ Successful final order placement remains unverified.
 - Cart contents reset after refreshing the webpage.
   Expected persistence behaviour requires business
   clarification.
-- Final order placement with invalid quantities
-  remains untested.
+- Module 5 confirmed that successful order confirmation
+  is displayed for empty carts and invalid quantities.
+- Refer to DEF_CO_003 and DEF_CO_004 for final
+  order submission validation defects.
+
+Backend order creation remains unverified.
 
 Defect severity and priority classifications are proposed
 and subject to business confirmation.
@@ -277,10 +285,170 @@ The defect remains open for investigation.
   monetary discounts.
 - Rapid repeated applications produce duplicate
   success messages, as documented in DEF_PC_001.
+- Module 5 successfully verified the checkout workflow
+  after applying a valid promo code.
 
 Promo code eligibility on empty carts, case sensitivity,
 whitespace normalization and discount replacement
 behaviour require business clarification.
+
+---
+
+## Module 5: Checkout and Order Placement
+
+### Manual Testing Summary
+
+| Metric | Count |
+|---|---:|
+| Total Test Cases | 16 |
+| Passed | 12 |
+| Failed | 4 |
+| Blocked | 0 |
+| Potential Defects | 5 |
+| Manual Pass Rate | 75% |
+| Business Requirements Covered | 6/6 (100%) |
+
+### Test Category Summary
+
+| Test Type | Total | Passed | Failed |
+|---|---:|---:|---:|
+| Positive | 8 | 8 | 0 |
+| Negative | 2 | 1 | 1 |
+| Boundary | 3 | 1 | 2 |
+| Exploratory | 3 | 2 | 1 |
+| Total | 16 | 12 | 4 |
+
+### Automated Test Cases
+
+| Test Case ID | Test Scenario | Result |
+|---|---|---|
+| TC_CO_001 | Proceed to checkout | Pass |
+| TC_CO_003 | Verify checkout quantities and amounts | Pass |
+| TC_CO_007 | Verify mandatory terms acceptance | Pass |
+| TC_CO_009 | Verify successful order placement | Pass |
+
+### Automation Summary
+
+- Automated Test Cases: 4
+- Passed: 4
+- Failed: 0
+- Automation Pass Rate: 100%
+- Automation Coverage: 25%
+
+Module 5 automation results are based on individual
+test completion confirmations and are pending
+verification against the final HTML report.
+
+### Potential Defects
+
+| Defect ID | Description | Severity | Priority |
+|---|---|---|---|
+| DEF_CO_001 | Incorrect spelling of Quantity column header (Quantiry) | Low | Low |
+| DEF_CO_002 | Order placement permitted without country selection | High | High |
+| DEF_CO_003 | Successful order confirmation displayed for an empty cart | High | High |
+| DEF_CO_004 | Order placement permitted with invalid quantities and incorrect monetary amounts | High | High |
+| DEF_CO_005 | Terms and conditions page displays placeholder content | Medium | Medium |
+
+### Defect Severity Summary
+
+| Severity | Count |
+|---|---:|
+| High | 3 |
+| Medium | 1 |
+| Low | 1 |
+| Total | 5 |
+
+All five defect records remain open.
+
+Severity and priority classifications are proposed.
+Mandatory country selection and the requirement for
+actual terms and conditions content are subject to
+business clarification, particularly because GreenKart
+is a demo application.
+
+DEF_CO_001 was identified during a passing test case.
+Therefore, five defect records were documented across
+four failed test cases and one passing test case.
+
+DEF_CO_004 was reproduced manually, but supporting
+screenshots or recordings were not captured.
+
+### Additional Observations
+
+- Users can successfully proceed from the shopping
+  cart to the checkout page.
+- Selected products, quantities and monetary amounts
+  are displayed correctly during normal checkout.
+- Country selection and changing the selected country
+  work as expected.
+- The terms and conditions checkbox is unchecked
+  by default.
+- Proceeding without accepting the terms and conditions
+  displays the validation message:
+  `Please accept Terms & Conditions - Required`.
+- Valid order placement displays the confirmation:
+  `Thank you, your order has been placed successfully`.
+- The application automatically redirects to the home
+  page after successful order confirmation.
+- Valid promo code checkout was verified with an
+  original total of 528, a 10% discount and a
+  final total of 475.20.
+- Successful order confirmation is displayed without
+  selecting a country.
+- Successful order confirmation is displayed even
+  when the shopping cart is empty.
+- Zero, negative, blank and decimal quantities all
+  produced successful order confirmations.
+- The checkout totals for zero, negative, blank
+  and decimal quantities of Brocolli were 0, -120,
+  NaN and 120 respectively.
+- Decimal quantity eligibility requires business
+  clarification. If fractional quantities are supported,
+  the observed decimal quantity calculation is
+  inconsistent.
+- Order placement with the minimum valid quantity
+  of 1 and a total of 16 was verified successfully.
+- The Terms & Conditions hyperlink opens in a new
+  browser tab but displays placeholder content instead
+  of actual terms and conditions.
+- The Home hyperlink on the Terms & Conditions
+  page works correctly.
+- The original checkout page remains accessible
+  and retains the selected country.
+- Browser Back navigation retains products,
+  quantities and monetary amounts.
+- Country selection and terms acceptance reset
+  when the order placement page is reopened.
+- The Proceed button disappears immediately after
+  the first click, preventing repeated clicks.
+- A single successful order confirmation message
+  is displayed during rapid submission testing.
+- The shopping cart is empty after automatic
+  redirection to the home page.
+
+### Cross-Module Defect Analysis
+
+| Related Defects | Description |
+|---|---|
+| DEF_SC_002 and DEF_CO_003 | Empty cart validation is missing during checkout navigation and final order submission. |
+| DEF_PL_001, DEF_PL_002, DEF_PL_003, DEF_SC_003 and DEF_CO_004 | Invalid quantities are accepted during product selection, cart management, checkout navigation and final order submission. |
+
+Potential business impacts include:
+
+- Incorrect order values and revenue calculations.
+- Invalid product quantities.
+- Inventory management inconsistencies.
+- Order fulfilment issues.
+- Financial data integrity risks.
+- Missing delivery-related information.
+- Users accepting terms without reviewing their content.
+
+These are potential production impacts.
+
+Testing verifies user interface behaviour only.
+Backend order creation, financial transactions,
+persisted discount amounts and duplicate-order
+prevention remain unverified.
 
 ---
 
@@ -294,16 +462,17 @@ behaviour require business clarification.
 | Module 2 | 15 | 12 | 3 | 0 | 3 |
 | Module 3 | 14 | 11 | 3 | 0 | 3 |
 | Module 4 | 16 | 15 | 1 | 0 | 1 |
-| Total | 79 | 69 | 9 | 1 | 9 |
+| Module 5 | 16 | 12 | 4 | 0 | 5 |
+| Total | 95 | 81 | 13 | 1 | 14 |
 
-- Total Manual Test Cases: 79
-- Passed: 69
-- Failed: 9
+- Total Manual Test Cases: 95
+- Passed: 81
+- Failed: 13
 - Blocked: 1
-- Overall Manual Pass Rate: 87.34%
-- Overall Manual Failure Rate: 11.39%
-- Overall Blocked Rate: 1.27%
-- Total Defect Records: 9
+- Overall Manual Pass Rate: 85.26%
+- Overall Manual Failure Rate: 13.68%
+- Overall Blocked Rate: 1.05%
+- Total Defect Records: 14
 
 Manual pass rate is calculated using the total number
 of documented manual test cases, including blocked
@@ -320,13 +489,30 @@ and do not necessarily represent distinct root causes.
 | Module 2 | 4 | 4 | 0 |
 | Module 3 | 4 | 4 | 0 |
 | Module 4 | 4 | 4 | 0 |
-| Total | 18 | 18 | 0 |
+| Module 5 | 4 | 4 | 0 |
+| Total | 22 | 22 | 0 |
 
-- Total Automated Test Cases: 18
-- Automation Passed: 18
+- Total Automated Test Cases: 22
+- Automation Passed: 22
 - Automation Failed: 0
 - Overall Automation Pass Rate: 100%
-- Overall Automation Coverage: 22.78%
+- Overall Automation Coverage: 23.16%
+
+The cumulative automation pass figures assume all
+four Module 5 tests pass in the final HTML report.
+Final report verification is required before treating
+these results as final.
+
+### Module-wise Automation Coverage
+
+| Module | Manual Test Cases | Automated Test Cases | Coverage |
+|---|---:|---:|---:|
+| Module 1 | 34 | 6 | 17.65% |
+| Module 2 | 15 | 4 | 26.67% |
+| Module 3 | 14 | 4 | 28.57% |
+| Module 4 | 16 | 4 | 25% |
+| Module 5 | 16 | 4 | 25% |
+| Overall | 95 | 22 | 23.16% |
 
 Automation coverage represents the percentage of
 manual test cases selected for automation.
@@ -372,6 +558,12 @@ python -m pytest tests/test_shopping_cart.py -v
 python -m pytest tests/test_promo_code.py -v
 ```
 
+### Module 5: Checkout and Order Placement
+
+```bash
+python -m pytest tests/test_checkout.py -v
+```
+
 ### Execute All Implemented Modules
 
 ```bash
@@ -406,10 +598,30 @@ python -m pytest tests/test_shopping_cart.py -v --html=reports/module_3_cart_rep
 python -m pytest tests/test_promo_code.py -v --html=reports/module_4_promo_report.html --self-contained-html
 ```
 
+### Module 5: Checkout and Order Placement
+
+```bash
+python -m pytest tests/test_checkout.py -v --html=reports/module_5_checkout_report.html --self-contained-html
+```
+
 ### Combined Automation Report
 
 ```bash
 python -m pytest tests/ -v --html=reports/combined_report.html --self-contained-html
+```
+
+### View Module 5 HTML Report
+
+Run the following command in Windows PowerShell:
+
+```powershell
+start reports/module_5_checkout_report.html
+```
+
+### View Combined HTML Report
+
+```powershell
+start reports/combined_report.html
 ```
 
 ---
@@ -422,9 +634,38 @@ python -m pytest tests/ -v --html=reports/combined_report.html --self-contained-
 | Module 2 | [Excel](documentation/COPART_MODULE_2.xlsx) | [Python](tests/test_product_listing.py) | [Report](reports/module_2_listing_report.html) |
 | Module 3 | [Excel](documentation/COPART_MODULE_3.xlsx) | [Python](tests/test_shopping_cart.py) | [Report](reports/module_3_cart_report.html) |
 | Module 4 | [Excel](documentation/COPART_MODULE_4.xlsx) | [Python](tests/test_promo_code.py) | [Report](reports/module_4_promo_report.html) |
+| Module 5 | [Excel](documentation/COPART_MODULE_5.xlsx) | [Python](tests/test_checkout.py) | [Report](reports/module_5_checkout_report.html) |
 
-Defect screenshots and recordings are maintained
-in the evidence directory.
+Defect screenshots and recordings, where captured,
+are maintained in the evidence directory.
+
+Manual reproduction steps and observations are
+documented even when visual evidence is unavailable.
+
+---
+
+## Testing Limitations and Assumptions
+
+- Testing is performed on the GreenKart demo
+  application.
+- Defect severity and priority classifications
+  are proposed based on potential business impact.
+- Requirements that are not explicitly defined
+  are documented as assumptions.
+- Mandatory country selection requires business
+  confirmation.
+- Decimal quantity eligibility requires business
+  clarification.
+- Cart persistence and promo code eligibility
+  rules require business clarification.
+- Backend database records and API responses
+  are outside the verified testing scope.
+- Successful order confirmation does not
+  independently establish backend order creation.
+- Actual financial transactions and duplicate
+  backend order creation remain unverified.
+- Automated testing covers selected business-critical
+  scenarios rather than every documented test case.
 
 ---
 
@@ -436,10 +677,13 @@ in the evidence directory.
 | Module 2: Product Listing and Quantity Management | Completed |
 | Module 3: Shopping Cart | Completed |
 | Module 4: Promo Code and Discount | Completed |
-| Module 5 | Pending |
+| Module 5: Checkout and Order Placement | Completed (final report verification pending) |
 | Module 6 | Pending |
 
-**Overall Module Completion: 66.67% (4/6)**
+**Overall Module Completion: 83.33% (5/6)**
+
+Module 5 manual testing and automation implementation
+are complete. Final HTML report verification is pending.
 
 Outstanding defects, blocked scenarios and business
 assumptions remain subject to further investigation.
